@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春節吉隆坡 家庭五日遊</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #c0392b;
+            --bg-light: #f8f9fa;
+            --text-color: #333;
+        }
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+        }
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav ul li {
+            margin: 0 10px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?kuala-lumpur');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .flight-info {
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            margin-top: 20px;
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .day-section {
+            background: white;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            scroll-margin-top: 80px;
+        }
+        .day-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .day-content {
+            padding: 25px;
+        }
+        
+        /* Itinerary Items */
+        .route {
+            background-color: #eef2f3;
+            padding: 10px 15px;
+            border-left: 5px solid var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #555;
+        }
+        .spot {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        .spot:last-child {
+            border-bottom: none;
+        }
+        .spot h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .spot-desc {
+            margin-bottom: 10px;
+        }
+        
+        /* Link Placeholder Style */
+        .spot-link {
+            display: inline-block;
+            padding: 5px 12px;
+            color: #555;
+            background-color: #fff;
+            border: 1px dashed #999;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+        .spot-link:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background-color: #fff5f5;
+        }
+        .spot-link::before {
+            content: "🔗 ";
+        }
+
+        /* Info Boxes */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+            background-color: #fafafa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .info-box ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#day1">Day 1</a></li>
+            <li><a href="#day2">Day 2</a></li>
+            <li><a href="#day3">Day 3</a></li>
+            <li><a href="#day4">Day 4</a></li>
+            <li><a href="#day5">Day 5</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>春節吉隆坡・家庭旅遊</h1>
+        
+        <div class="flight-info">
+            <strong>✈️ 航班資訊</strong><br>
+            去程 (02/17)：長榮航空 BR227 | 桃園 09:20 ➝ 吉隆坡 14:15<br>
+            回程 (02/21)：長榮航空 BR228 | 吉隆坡 15:25 ➝ 桃園 20:05
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section id="day1" class="day-section">
+            <div class="day-header">Day 1：吉隆坡初體驗與雙峰塔之夜</div>
+            <div class="day-content">
+                <div class="route">
+                    路線：桃園機場 ➔ 吉隆坡 ➔ 鬼仔巷文化街 ➔ 酒店 Check in ➔ 雙峰塔景觀餐廳
+                </div>
+
+                <div class="spot">
+                    <h3>★ 鬼仔巷文化街 (Kwai Chai Hong)</h3>
+                    <p class="spot-desc">鬼仔巷展現了 1960 年代聚居在巷弄間華人移民的生活日常。巷子裡隱藏了六幅壁畫，每幅壁畫都藏有韻味十足的故事。特別安排在此享用<strong>百年郵局海南下午茶</strong>。</p>
+                    <a href="#" class="spot-link" target="_blank">鬼仔巷介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="spot">
+                    <h3>★ 雙峰塔 (Petronas Twin Towers)</h3>
+                    <p class="spot-desc">樓高 452 米，共 88 層，曾是世界最高的摩天大樓，目前仍是世界上最高的「雙棟」大樓。晚餐將安排在此享用景觀餐廳，享受吉隆坡的繁華夜景。</p>
+                    <a href="#" class="spot-link" target="_blank">雙峰塔介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h4>🍽️ 餐食安排</h4>
+                        <ul>
+                            <li><strong>早餐：</strong>溫暖的家</li>
+                            <li><strong>午餐：</strong>機上簡餐</li>
+                            <li><strong>晚餐：</strong>雙峰塔景觀餐廳</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🏨 住宿安排</h4>
+                        <ul>
+                            <li><strong>酒店：</strong>吉隆坡 JW 萬豪酒店 (JW Marriott Kuala Lumpur)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="day2" class="day-section">
+            <div class="day-header">Day 2：城市文化巡禮與地道美食</div>
+            <div class="day-content">
+                <div class="route">
+                    路線：吉隆坡水族館 ➔ 茨廠街市場 ➔ 獨立廣場及占美清真寺 ➔ 亞羅街夜市
+                </div>
+
+                <div class="spot">
+                    <h3>★ 獨立廣場 (Merdeka Square)</h3>
+                    <p class="spot-desc">吉隆坡最顯著的地標之一，周圍環繞具歷史價值的建築。包含都鐸式風格的雪蘭莪皇家俱樂部、國立歷史博物館，以及百年哥德式建築聖瑪利亞座堂。</p>
+                    <a href="#" class="spot-link" target="_blank">獨立廣場介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="spot">
+                    <h3>★ 亞羅街夜市 (Jalan Alor)</h3>
+                    <p class="spot-desc">傍晚時分炊煙昇起，整條街瀰漫著咖喱及烤肉味。這裡融合了華人、馬來、印度三種飲食文化，街道招牌多為中文，充滿親切感與熱鬧氣氛。</p>
+                    <a href="#" class="spot-link" target="_blank">亞羅街夜市介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h4>🍽️ 餐食安排</h4>
+                        <ul>
+                            <li><strong>早餐：</strong>酒店早餐</li>
+                            <li><strong>午餐：</strong>金蓮記福建麵 (現場排隊，現點現付)</li>
+                            <li><strong>晚餐：</strong>豪天馬來小吃風味餐</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🏨 住宿安排</h4>
+                        <ul>
+                            <li><strong>酒店：</strong>吉隆坡 JW 萬豪酒店 (JW Marriott Kuala Lumpur)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="day3" class="day-section">
+            <div class="day-header">Day 3：時尚星光大道與奢華饗宴</div>
+            <div class="day-content">
+                <div class="route">
+                    路線：柏威年廣場+星光大道 ➔ 華陽茶室 ➔ 酒店 Check in ➔ 香格里拉自助餐
+                </div>
+
+                <div class="spot">
+                    <h3>★ 柏威年廣場 (Pavilion KL) + 星光大道</h3>
+                    <p class="spot-desc">位於吉隆坡市中心的頂級大型商場，毗鄰許多五星級飯店與升禧藝廊。前身為歷史悠久的武吉免登女校，如今是時尚購物與美食的指標地標。</p>
+                    <a href="#" class="spot-link" target="_blank">柏威年廣場介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="spot">
+                    <h3>★ 華陽茶室 (Oriental Kopi)</h3>
+                    <p class="spot-desc">當地超人氣排隊名店，安排於此享用午餐 (現場排隊，現點現付)。</p>
+                    <a href="#" class="spot-link" target="_blank">華陽茶室介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h4>🍽️ 餐食安排</h4>
+                        <ul>
+                            <li><strong>早餐：</strong>酒店早餐</li>
+                            <li><strong>午餐：</strong>華陽茶室</li>
+                            <li><strong>晚餐：</strong>香格里拉自助餐</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🏨 住宿安排</h4>
+                        <ul>
+                            <li><strong>酒店：</strong>吉隆坡柏悅酒店 (Park Hyatt Kuala Lumpur)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="day4" class="day-section">
+            <div class="day-header">Day 4：馬六甲世界遺產之旅</div>
+            <div class="day-content">
+                <div class="route">
+                    路線：馬六甲世界文化遺產巡禮 ➔ 娘惹傳統長屋下午茶 ➔ 當地超市 ➔ 雞場街夜市
+                </div>
+
+                <div class="spot">
+                    <h3>★ 馬六甲世界文化遺產 (Melaka World Heritage)</h3>
+                    <p class="spot-desc">2008 年列入世界遺產，充滿多元殖民歷史色彩。將走訪<strong>荷蘭紅屋、鐘樓、葡萄牙廣場、古城門、聖地牙哥城堡、聖保羅教堂遺址</strong>。</p>
+                    <a href="#" class="spot-link" target="_blank">馬六甲古蹟群介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="spot">
+                    <h3>★ 娘惹傳統長屋下午茶</h3>
+                    <p class="spot-desc">體驗獨特風味，享用「椰絲海鹽奶蓋蛋糕」搭配「椰糖蝶豆花拿鐵」。</p>
+                    <a href="#" class="spot-link" target="_blank">娘惹文化介紹 (請在此填入網址)</a>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h4>🍽️ 餐食安排</h4>
+                        <ul>
+                            <li><strong>早餐：</strong>酒店內享用</li>
+                            <li><strong>午餐：</strong>椰漿飯 Nasi Lemak</li>
+                            <li><strong>晚餐：</strong>方便逛夜市，敬請自理</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🏨 住宿安排</h4>
+                        <ul>
+                            <li><strong>酒店：</strong>馬六甲萬怡酒店 (Courtyard by Marriott Melaka)</li>
+                            <li><strong>房型：</strong>基本房型 (共6間，其中一間加床)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="day5" class="day-section">
+            <div class="day-header">Day 5：Outlet 購物與返家</div>
+            <div class="day-content">
+                <div class="route">
+                    路線：退房 ➔ 三井 Outlet ➔ 吉隆坡機場 ➔ 桃園機場
+                </div>
+
+                <div class="spot">
+                    <h3>★ 三井 Outlet Park</h3>
+                    <p class="spot-desc">把握最後時刻逛好逛滿，採購戰利品後前往機場。</p>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h4>🍽️ 餐食安排</h4>
+                        <ul>
+                            <li><strong>早餐：</strong>酒店早餐</li>
+                            <li><strong>午餐：</strong>方便活動，敬請自理</li>
+                            <li><strong>晚餐：</strong>機上簡餐</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🏨 住宿安排</h4>
+                        <ul>
+                            <li>溫暖的家</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 行程規劃參考</p>
+    </footer>
+
+</body>
+</html>
